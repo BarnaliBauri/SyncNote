@@ -1,0 +1,146 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    min-height: 100vh;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 38px;
+    border-radius: 15px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.07);
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #344bdb;
+    color: white;
+    border-radius: 12px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 25px;
+    font-weight: 700;
+    color: #222b45;
+}
+
+.brand p {
+    color: #8991a5;
+    font-size: 13px;
+}
+
+.auth-card h3 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #252d40;
+}
+
+.subtitle {
+    color: #8991a5;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.auth-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: #343c50;
+}
+
+.form-control {
+    height: 46px;
+    border: 1px solid #dfe3eb;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #5266e8;
+    box-shadow: 0 0 0 3px rgba(82, 102, 232, 0.1);
+}
+
+.auth-btn {
+    height: 47px;
+    background: #344bdb;
+    color: white;
+    font-weight: 600;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+.auth-btn:hover {
+    background: #293fc1;
+    color: white;
+}
+
+.auth-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.auth-footer {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 25px;
+    color: #737d91;
+}
+
+.auth-footer a {
+    color: #344bdb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.message {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.message.error {
+    color: #dc3545;
+}
+
+.message.success {
+    color: #198754;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 25px 20px;
+    }
+}

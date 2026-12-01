@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SyncNote | Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+        <div class="container-fluid px-4">
+
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <span class="brand-icon">S</span>
+                SyncNote
+            </a>
+
+            <div class="d-flex align-items-center gap-3">
+
+                <span id="navbar-user" class="text-muted small">
+                    Loading...
+                </span>
+
+                <button id="logout-btn" class="btn btn-outline-danger btn-sm">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+    </nav>
+
+
+    <main class="container py-5">
+
+        <section class="welcome-section mb-4">
+
+            <div>
+                <h2 id="welcome-heading">My Workspace</h2>
+
+                <p class="text-muted">
+                    Create, organize and manage your documents.
+                </p>
+            </div>
+
+            <button id="create-document-btn" class="btn btn-primary">
+                + New Document
+            </button>
+
+        </section>
+
+
+        <section class="mb-4">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <input
+                        type="search"
+                        id="search-documents"
+                        class="form-control"
+                        placeholder="Search documents..."
+                    >
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <select id="document-filter" class="form-select">
+                        <option value="all">All documents</option>
+                        <option value="owned">My documents</option>
+                        <option value="shared">Shared with me</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h5 class="fw-bold mb-0">Your Documents</h5>
+
+                <span id="document-count" class="text-muted small">
+                    0 documents
+                </span>
+
+            </div>
+
+            <div id="document-list" class="row g-3">
+
+                <div class="col-12 text-center py-5">
+                    Loading documents...
+                </div>
+
+            </div>
+
+        </section>
+
+        <div id="message" class="mt-3"></div>
+
+    </main>
+
+
+    <!-- Create Document Modal -->
+
+    <div class="modal fade" id="createModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Create New Document</h5>
+
+                    <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+
+                    <label for="document-title" class="form-label">
+                        Document Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="document-title"
+                        class="form-control"
+                        placeholder="Enter document title"
+                        maxlength="150"
+                    >
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button id="save-document-btn" class="btn btn-primary">
+                        Create Document
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Rename Document Modal -->
+
+    <div class="modal fade" id="renameModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Rename Document</h5>
+
+                    <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+
+                    <input
+                        type="text"
+                        id="rename-title"
+                        class="form-control"
+                        maxlength="150"
+                    >
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button class="btn btn-light" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button id="confirm-rename-btn" class="btn btn-primary">
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/dashboard.js"></script>
+
+</body>
+</html>

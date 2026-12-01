@@ -1,0 +1,185 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f6fa;
+    color: #252b3b;
+    font-family: Arial, sans-serif;
+}
+
+.editor-navbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 12px 24px;
+}
+
+.editor-navbar .navbar-brand {
+    font-size: 21px;
+    font-weight: 700;
+    color: #5146d8;
+}
+
+#save-status {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.editor-container {
+    padding: 30px;
+}
+
+.document-heading {
+    margin-bottom: 25px;
+}
+
+#document-title {
+    width: 100%;
+    max-width: 800px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 30px;
+    font-weight: 700;
+    color: #20263a;
+}
+
+.document-heading p {
+    color: #8991a3;
+    margin-top: 8px;
+}
+
+.editor-toolbar {
+    display: flex;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-bottom: none;
+    padding: 13px 18px;
+    border-radius: 10px 10px 0 0;
+    color: #596174;
+    font-size: 14px;
+}
+
+.editor-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+}
+
+.editor-panel,
+.preview-panel {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-panel {
+    border-right: 1px solid #e5e7eb;
+}
+
+.panel-heading {
+    padding: 14px 18px;
+    background: #fafafa;
+    border-bottom: 1px solid #e5e7eb;
+    font-weight: 600;
+    color: #555e72;
+}
+
+#markdown-editor {
+    flex: 1;
+    min-height: 60vh;
+    overflow: auto;
+}
+
+.cm-editor {
+    height: 100%;
+    min-height: 60vh;
+    font-size: 15px;
+}
+
+.cm-scroller {
+    overflow: auto;
+}
+
+.cm-content {
+    padding: 20px;
+}
+
+.cm-focused {
+    outline: none !important;
+}
+
+.markdown-body {
+    padding: 25px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+    margin-top: 22px;
+    margin-bottom: 12px;
+    color: #252b3b;
+}
+
+.markdown-body p {
+    margin-bottom: 15px;
+}
+
+.markdown-body pre {
+    padding: 15px;
+    background: #f1f3f7;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.markdown-body code {
+    background: #f1f3f7;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+.markdown-body blockquote {
+    border-left: 4px solid #5146d8;
+    padding-left: 15px;
+    color: #64748b;
+}
+
+.markdown-body img {
+    max-width: 100%;
+}
+
+.preview-placeholder {
+    color: #a0a6b4;
+}
+
+@media (max-width: 768px) {
+    .editor-container {
+        padding: 15px;
+    }
+
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .editor-panel {
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .editor-toolbar {
+        font-size: 12px;
+    }
+
+    #document-title {
+        font-size: 24px;
+    }
+}
