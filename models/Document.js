@@ -23,20 +23,37 @@ const documentSchema = new mongoose.Schema(
             index: true
         },
 
-        collaborators: [
-            {
-                user: {
-                    type: mongoose.Schema.Types.ObjectId,
-                    ref: "User"
-                },
+        collaborators: {
+    type: [
+        {
+            user: {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "User",
+                required: true
+            },
 
-                role: {
-                    type: String,
-                    enum: ["viewer", "editor"],
-                    default: "viewer"
-                }
+            role: {
+                type: String,
+                enum: ["viewer", "editor"],
+                default: "viewer"
             }
-        ],
+        }
+    ],
+
+    default: [],
+
+    validate: {
+        validator: function (collaborators) {
+            const userIds = collaborators.map(
+                collaborator => collaborator.user.toString()
+            );
+
+            return userIds.length === new Set(userIds).size;
+        },
+
+        message: "A user cannot be added as a collaborator more than once."
+    }
+},
 
         lastEditedBy: {
             type: mongoose.Schema.Types.ObjectId,

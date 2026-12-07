@@ -593,35 +593,36 @@ document.getElementById("search-documents")
 document.getElementById("document-filter")
     .addEventListener("change", renderDocuments);
 
-
 // ================= LOGOUT =================
 
 document.getElementById("logout-btn")
     .addEventListener("click", async () => {
+
+        const button = document.getElementById("logout-btn");
+
+        button.disabled = true;
 
         try {
 
             const response = await fetch(
                 "/api/auth/logout",
                 {
-                    method: "POST"
+                    method: "POST",
+                    credentials: "same-origin"
                 }
             );
 
-
-            if (response.ok) {
-
-                window.location.href =
-                    "/html/login.html";
-
+            if (!response.ok) {
+                throw new Error("Unable to logout. Please try again.");
             }
+
+            window.location.replace("/html/login.html");
 
         } catch (error) {
 
-            showMessage(
-                "Unable to logout",
-                "error"
-            );
+            showMessage(error.message, "error");
+
+            button.disabled = false;
 
         }
 

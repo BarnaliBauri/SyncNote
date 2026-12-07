@@ -98,12 +98,33 @@ let lastSavedSnapshotContent = null;
 
 let isSavingVersion = false;
 
-// TEMPORARY: 10 seconds for testing.
-// Change to 2 * 60 * 1000 after testing.
-const AUTO_SNAPSHOT_DELAY = 10 * 1000;
+// Automatic snapshot after 2 minutes of inactivity.
+const AUTO_SNAPSHOT_DELAY = 2 * 60 * 1000;
 
 // Maximum snapshot interval: 5 minutes.
 const MAX_SNAPSHOT_DELAY = 5 * 60 * 1000;
+
+
+
+
+// ==========================================
+// SESSION EXPIRATION HANDLER
+// ==========================================
+
+function handleUnauthorized(response) {
+
+    if (response.status === 401) {
+
+        window.location.replace("/html/login.html");
+
+        return true;
+
+    }
+
+    return false;
+
+}
+
 
 
 // ==========================================
@@ -181,13 +202,10 @@ async function loadDocument() {
             ]);
 
         if (
-            documentResponse.status === 401 ||
-            profileResponse.status === 401
+            handleUnauthorized(documentResponse) ||
+            handleUnauthorized(profileResponse)
         ) {
-
-            window.location.href = "/html/login.html";
             return;
-
         }
 
         const documentData = await documentResponse.json();
@@ -222,7 +240,6 @@ async function loadDocument() {
         canEdit = permission.canEdit;
         canShare = permission.canShare;
 
-        console.log("Current user permissions:", permission);
 
         initializeShareUI();
 
@@ -306,6 +323,10 @@ async function loadCollaborators() {
                 credentials: "same-origin"
             }
         );
+
+        if (handleUnauthorized(response)) {
+            return;
+        }
 
         const data = await response.json();
 
@@ -418,6 +439,9 @@ async function loadCollaborators() {
                             }
                         );
 
+                        if (handleUnauthorized(response)) {
+                            return;
+                        }
                         const result = await response.json();
 
                         if (!response.ok || !result.success) {
@@ -456,71 +480,6 @@ async function loadCollaborators() {
             });
 
 
-        // REMOVE COLLABORATOR
-
-        collaboratorList.querySelectorAll(".remove-collaborator-btn")
-            .forEach(button => {
-
-                button.addEventListener("click", async () => {
-
-                    const userId = button.dataset.userId;
-
-                    const confirmed = confirm(
-                        "Are you sure you want to remove this collaborator?"
-                    );
-
-                    if (!confirmed) return;
-
-                    button.disabled = true;
-                    button.textContent = "Removing...";
-
-                    try {
-
-                        const response = await fetch(
-                            `${API_URL}/${encodeURIComponent(documentId)}/collaborators/${encodeURIComponent(userId)}`,
-                            {
-                                method: "DELETE",
-                                credentials: "same-origin"
-                            }
-                        );
-
-                        const result = await response.json();
-
-                        if (!response.ok || !result.success) {
-
-                            throw new Error(
-                                result.message || "Unable to remove collaborator."
-                            );
-
-                        }
-
-                        shareMessage.textContent =
-                            "Collaborator access removed successfully.";
-
-                        shareMessage.className =
-                            "mt-3 small text-success";
-
-                        await loadCollaborators();
-
-                    } catch (error) {
-
-                        console.error("Remove collaborator error:", error);
-
-                        shareMessage.textContent = error.message;
-
-                        shareMessage.className =
-                            "mt-3 small text-danger";
-
-                        button.disabled = false;
-
-                        button.innerHTML =
-                            '<i class="bi bi-person-x"></i> Remove';
-
-                    }
-
-                });
-
-            });
 
     } catch (error) {
 
@@ -589,6 +548,10 @@ if (shareForm) {
                 }
             );
 
+            if (handleUnauthorized(response)) {
+                return;
+            }
+
             const data = await response.json();
 
             if (!response.ok || !data.success) {
@@ -637,8 +600,6 @@ if (shareForm) {
 
 function clearAutomaticSnapshotTimers() {
 
-    console.log("Clearing automatic snapshot timers.");
-
     clearTimeout(autoSnapshotTimer);
     clearTimeout(maxSnapshotTimer);
 
@@ -650,27 +611,13 @@ function clearAutomaticSnapshotTimers() {
 
 function scheduleAutomaticSnapshot() {
 
-    console.log("SNAPSHOT TIMER SCHEDULING STARTED");
-
     if (!canEdit || !connected || !ytext) {
-
-        console.log("Snapshot scheduling blocked.", {
-            canEdit,
-            connected,
-            hasYText: Boolean(ytext)
-        });
-
         return;
-
     }
 
     clearTimeout(autoSnapshotTimer);
 
-    console.log("INACTIVITY TIMER SCHEDULED");
-
     autoSnapshotTimer = setTimeout(() => {
-
-        console.log("INACTIVITY TIMER FIRED");
 
         saveDocumentVersion(
             "Automatic snapshot",
@@ -682,11 +629,7 @@ function scheduleAutomaticSnapshot() {
 
     if (!maxSnapshotTimer) {
 
-        console.log("MAXIMUM TIMER SCHEDULED");
-
         maxSnapshotTimer = setTimeout(() => {
-
-            console.log("MAXIMUM TIMER FIRED");
 
             saveDocumentVersion(
                 "Automatic snapshot",
@@ -709,28 +652,16 @@ async function saveDocumentVersion(
     isAutomatic = false
 ) {
 
-    console.log("SAVE VERSION FUNCTION CALLED");
-    console.log("Automatic:", isAutomatic);
-
     if (!canEdit) {
-
-        console.log("Snapshot blocked: user cannot edit.");
         return false;
-
     }
 
     if (!connected || !ytext) {
-
-        console.log("Snapshot blocked: not connected or YText missing.");
         return false;
-
     }
 
     if (isSavingVersion) {
-
-        console.log("Snapshot skipped: another save is in progress.");
         return false;
-
     }
 
     const content = ytext.toString();
@@ -739,8 +670,6 @@ async function saveDocumentVersion(
         isAutomatic &&
         content === lastSavedSnapshotContent
     ) {
-
-        console.log("Snapshot skipped: content unchanged.");
 
         clearAutomaticSnapshotTimers();
 
@@ -759,8 +688,6 @@ async function saveDocumentVersion(
             ? "Creating automatic snapshot..."
             : "Saving version..."
     );
-
-    console.log("Sending version save request...");
 
     try {
 
@@ -782,8 +709,9 @@ async function saveDocumentVersion(
             }
         );
 
-        console.log("Snapshot API response:", response.status);
-
+        if (handleUnauthorized(response)) {
+            return false;
+        }
         const data = await response.json();
 
         if (!response.ok || !data.success) {
@@ -796,13 +724,9 @@ async function saveDocumentVersion(
 
         lastSavedSnapshotContent = content;
 
-        console.log("Snapshot saved successfully:", data.version);
-
         clearAutomaticSnapshotTimers();
 
         if (ytext && ytext.toString() !== content) {
-
-            console.log("New edits detected during save.");
 
             scheduleAutomaticSnapshot();
 
@@ -902,6 +826,9 @@ async function loadVersionHistory() {
             }
         );
 
+        if (handleUnauthorized(response)) {
+            return;
+        }
         const data = await response.json();
 
         if (!response.ok || !data.success) {
@@ -1138,7 +1065,9 @@ async function restoreDocumentVersion(version) {
                 credentials: "same-origin"
             }
         );
-
+        if (handleUnauthorized(response)) {
+            return;
+        }
         const data = await response.json();
 
         if (!response.ok || !data.success) {
@@ -1219,9 +1148,7 @@ function initializeCollaboration(user) {
     const serverUrl =
         `${protocol}//${window.location.host}/collaboration`;
 
-    console.log("YJS DOCUMENT ID:", documentId);
-    console.log("YJS SERVER URL:", serverUrl);
-    console.log("YJS USER ROLE:", canEdit ? "editor/owner" : "viewer");
+
 
     provider = new WebsocketProvider(
         serverUrl,
@@ -1242,8 +1169,6 @@ function initializeCollaboration(user) {
 
     provider.on("status", event => {
 
-        console.log("YJS WEBSOCKET STATUS:", event.status);
-        console.log("YJS PROVIDER SYNCED:", provider.synced);
 
         if (event.status === "connected") {
 
@@ -1275,26 +1200,11 @@ function initializeCollaboration(user) {
 
     provider.on("sync", isSynced => {
 
-        console.log("YJS SYNC EVENT:", isSynced);
-        console.log("YJS PROVIDER SYNCED:", provider.synced);
+
 
         if (isSynced) {
 
             connected = true;
-
-            // ======================================
-            // DIAGNOSTIC LOGS: BROWSER YJS CONTENT
-            // ======================================
-
-            console.log(
-                "BROWSER YJS CONTENT AFTER SYNC:",
-                ytext.toString()
-            );
-
-            console.log(
-                "BROWSER YJS CONTENT LENGTH:",
-                ytext.length
-            );
 
 
             if (saveVersionButton) {
@@ -1366,21 +1276,6 @@ function initializeEditor() {
     }
 
 
-    // ======================================
-    // DIAGNOSTIC LOGS: BEFORE CODEMIRROR
-    // ======================================
-
-    console.log(
-        "CONTENT BEFORE CODEMIRROR INITIALIZATION:",
-        ytext.toString()
-    );
-
-    console.log(
-        "CONTENT LENGTH BEFORE CODEMIRROR:",
-        ytext.length
-    );
-
-
     const state = EditorState.create({
 
         doc: ytext.toString(),
@@ -1404,8 +1299,6 @@ function initializeEditor() {
 
                 if (update.docChanged) {
 
-                    console.log("EDITOR CHANGE DETECTED");
-
                     const content =
                         update.state.doc.toString();
 
@@ -1413,22 +1306,7 @@ function initializeEditor() {
 
                     if (canEdit && connected) {
 
-                        console.log(
-                            "Editor is eligible for automatic snapshots."
-                        );
-
                         scheduleAutomaticSnapshot();
-
-                    } else {
-
-                        console.log(
-                            "Automatic snapshot not scheduled.",
-                            {
-                                canEdit,
-                                connected
-                            }
-                        );
-
                     }
 
                     if (connected) {
@@ -1527,8 +1405,6 @@ function updateCollaborators() {
 
     }
 
-    console.log("Active collaborators:", uniqueNames);
-
 }
 
 
@@ -1567,6 +1443,9 @@ if (titleInput) {
                     body: JSON.stringify({ title })
                 }
             );
+            if (handleUnauthorized(response)) {
+                return;
+            }
 
             const data = await response.json();
 

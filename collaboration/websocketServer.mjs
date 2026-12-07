@@ -304,9 +304,12 @@ function createProtectedSocket(ws, role) {
 
 export function initializeCollaboration(server) {
 
-    const wss = new WebSocketServer({
-        noServer: true
-    });
+const wss = new WebSocketServer({
+    noServer: true,
+
+    // Maximum incoming WebSocket message size: 1 MB
+    maxPayload: 1 * 1024 * 1024
+});
 
 
     // Register MongoDB persistence functions.
@@ -335,6 +338,25 @@ export function initializeCollaboration(server) {
             return;
 
         }
+
+        // Validate WebSocket connection origin.
+const allowedOrigins = [
+    process.env.CLIENT_URL || `http://localhost:${process.env.PORT || 5001}`
+];
+
+const origin = req.headers.origin;
+
+if (!origin || !allowedOrigins.includes(origin)) {
+
+    console.warn(
+        "Blocked WebSocket connection from origin:",
+        origin
+    );
+
+    socket.destroy();
+    return;
+
+}
 
 
         try {
@@ -384,9 +406,12 @@ export function initializeCollaboration(server) {
 
 
             const decoded = jwt.verify(
-                token,
-                process.env.JWT_SECRET
-            );
+    token,
+    process.env.JWT_SECRET,
+    {
+        algorithms: ["HS256"]
+    }
+);
 
 
             if (!decoded.id) {

@@ -181,15 +181,11 @@ exports.login = async (req, res) => {
 // ================= LOGOUT =================
 
 exports.logout = (req, res) => {
-    res.clearCookie("syncnote_token", {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax"
-    });
+    res.clearCookie("syncnote_token", cookieOptions);
 
     return res.status(200).json({
         success: true,
-        message: "Logged out successfully"
+        message: "Logout successful"
     });
 };
 
