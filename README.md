@@ -24,7 +24,6 @@ Screenshots of the application:
 |---|---|
 | ![Sharing](screenshots/sharing.png) | ![Version History](screenshots/version-history.png) |
 
-> Add your actual application screenshots to the `screenshots/` folder using the filenames shown above.
 
 ## ✨ Key Features
 
@@ -141,11 +140,22 @@ SyncNote/
 │   ├── authRoutes.js
 │   └── documentRoutes.js
 │
-├── html/
-├── css/
-├── js/
+├── public/
+│   ├── html/
+│   ├── css/
+│   └── js/
 │
 ├── screenshots/
+│   ├── login.png
+│   ├── signup.png
+│   ├── dashboard.png
+│   ├── editor.png
+│   ├── sharing.png
+│   └── version-history.png
+│
+├── docs/
+│   ├── architecture.png
+│   └── test-cases.md
 │
 ├── .env.example
 ├── .gitignore
@@ -154,8 +164,6 @@ SyncNote/
 ├── server.js
 └── README.md
 ```
-
-> Adjust this structure if your actual folders or filenames differ.
 
 ## ⚙️ Installation and Setup
 
