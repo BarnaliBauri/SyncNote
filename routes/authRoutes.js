@@ -11,9 +11,14 @@ const {
 
 const protect = require("../middleware/auth");
 
-// Public routes
-router.post("/signup", signup);
-router.post("/login", login);
+const {
+    loginLimiter,
+    signupLimiter
+} = require("../middleware/rateLimiter");
+
+// Public routes with rate limiting
+router.post("/signup", signupLimiter, signup);
+router.post("/login", loginLimiter, login);
 
 // Protected routes
 router.post("/logout", protect, logout);

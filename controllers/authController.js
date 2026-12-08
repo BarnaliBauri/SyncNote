@@ -68,20 +68,16 @@ exports.signup = async (req, res) => {
             });
         }
 
-        // Hash password
         const hashedPassword = await bcrypt.hash(password, 12);
 
-        // Create user
         const user = await User.create({
             name: cleanName,
             email: cleanEmail,
             password: hashedPassword
         });
 
-        // Generate token
         const token = generateToken(user._id);
 
-        // Store token in HTTP-only cookie
         res.cookie("syncnote_token", token, cookieOptions);
 
         return res.status(201).json({
@@ -111,7 +107,6 @@ exports.signup = async (req, res) => {
     }
 };
 
-
 // ================= LOGIN =================
 
 exports.login = async (req, res) => {
@@ -127,7 +122,6 @@ exports.login = async (req, res) => {
 
         const cleanEmail = email.trim().toLowerCase();
 
-        // Find user including password
         const user = await User.findOne({
             email: cleanEmail
         }).select("+password");
@@ -139,7 +133,6 @@ exports.login = async (req, res) => {
             });
         }
 
-        // Compare passwords
         const isMatch = await bcrypt.compare(
             password,
             user.password
@@ -152,7 +145,6 @@ exports.login = async (req, res) => {
             });
         }
 
-        // Generate token
         const token = generateToken(user._id);
 
         res.cookie("syncnote_token", token, cookieOptions);
@@ -177,7 +169,6 @@ exports.login = async (req, res) => {
     }
 };
 
-
 // ================= LOGOUT =================
 
 exports.logout = (req, res) => {
@@ -188,7 +179,6 @@ exports.logout = (req, res) => {
         message: "Logout successful"
     });
 };
-
 
 // ================= GET PROFILE =================
 

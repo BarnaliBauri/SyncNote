@@ -11,6 +11,8 @@ dotenv.config();
 const connectDB = require("./config/database");
 
 const app = express();
+// Trust Render's reverse proxy
+app.set("trust proxy", 1);
 
 // Middleware
 
