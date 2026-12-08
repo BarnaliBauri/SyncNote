@@ -1279,3 +1279,131 @@ select {
         flex-shrink: 0;
     }
 }
+
+
+/* =========================================
+   SYNCNOTE SIDEBAR & SCROLL FIX
+========================================= */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.app-shell {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.sidebar {
+    position: relative;
+    flex: 0 0 250px;
+    width: 250px;
+    min-width: 250px;
+    height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transition: width 0.25s ease,
+                min-width 0.25s ease,
+                flex-basis 0.25s ease;
+}
+
+.main-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Sidebar toggle button */
+
+.sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 16px 0 0 auto;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.07);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.sidebar-toggle:hover {
+    background: rgba(255,255,255,0.16);
+}
+
+/* Desktop collapsed sidebar */
+
+.app-shell.sidebar-collapsed .sidebar {
+    flex: 0 0 76px;
+    width: 76px;
+    min-width: 76px;
+    padding-left: 10px;
+    padding-right: 10px;
+    align-items: center;
+}
+
+.app-shell.sidebar-collapsed .brand {
+    justify-content: center;
+    padding: 0;
+}
+
+.app-shell.sidebar-collapsed .brand-name,
+.app-shell.sidebar-collapsed .sidebar-label,
+.app-shell.sidebar-collapsed .sidebar-nav-item span,
+.app-shell.sidebar-collapsed .sidebar-help,
+.app-shell.sidebar-collapsed .sidebar-footer {
+    display: none;
+}
+
+.app-shell.sidebar-collapsed .sidebar-divider {
+    width: 100%;
+}
+
+.app-shell.sidebar-collapsed .sidebar-nav-item {
+    justify-content: center;
+    width: 48px;
+    padding: 0;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.app-shell.sidebar-collapsed .sidebar-nav-item i {
+    font-size: 19px;
+}
+
+.app-shell.sidebar-collapsed .sidebar-toggle {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Mobile layout */
+
+@media (max-width: 767px) {
+    .sidebar {
+        flex: 0 0 72px;
+        width: 72px;
+        min-width: 72px;
+        padding: 22px 10px;
+        align-items: center;
+    }
+
+    .sidebar-toggle {
+        display: none;
+    }
+}

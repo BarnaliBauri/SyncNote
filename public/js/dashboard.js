@@ -969,6 +969,77 @@ if (renameModalElement) {
 }
 
 
-// ================= INITIALIZE =================
+/* =========================================
+   SIDEBAR COLLAPSE / EXPAND
+========================================= */
 
+function initializeSidebarToggle() {
+
+    const appShell = document.querySelector(".app-shell");
+    const toggleButton = document.getElementById("sidebar-toggle");
+
+    if (!appShell || !toggleButton) return;
+
+    const icon = toggleButton.querySelector("i");
+
+    // Restore previous sidebar state.
+    const savedState = localStorage.getItem("syncnote-sidebar-collapsed");
+
+    function updateSidebar(collapsed) {
+
+        appShell.classList.toggle("sidebar-collapsed", collapsed);
+
+        toggleButton.setAttribute(
+            "aria-expanded",
+            String(!collapsed)
+        );
+
+        toggleButton.setAttribute(
+            "aria-label",
+            collapsed ? "Expand sidebar" : "Collapse sidebar"
+        );
+
+        toggleButton.title = collapsed
+            ? "Expand sidebar"
+            : "Collapse sidebar";
+
+        icon.className = collapsed
+            ? "bi bi-chevron-right"
+            : "bi bi-chevron-left";
+
+        // Add tooltips to navigation items.
+        document.querySelectorAll(".sidebar-nav-item[data-view]")
+            .forEach(item => {
+
+                const label = item.querySelector("span");
+
+                item.title = collapsed && label
+                    ? label.textContent.trim()
+                    : "";
+
+            });
+
+        localStorage.setItem(
+            "syncnote-sidebar-collapsed",
+            String(collapsed)
+        );
+    }
+
+    updateSidebar(savedState === "true");
+
+    toggleButton.addEventListener("click", () => {
+
+        const collapsed = !appShell.classList.contains(
+            "sidebar-collapsed"
+        );
+
+        updateSidebar(collapsed);
+
+    });
+}
+
+
+
+// ================= INITIALIZE ===============
+initializeSidebarToggle();
 initializeDashboard();
