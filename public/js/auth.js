@@ -131,3 +131,41 @@ if (loginForm) {
 
     });
 }
+
+
+
+ // ================= PASSWORD SHOW / HIDE =================
+
+document.querySelectorAll(".password-toggle").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const targetId = button.dataset.target;
+        const passwordInput = document.getElementById(targetId);
+        const eyeIcon = button.querySelector("i");
+
+        if (!passwordInput || !eyeIcon) return;
+
+        const isPasswordHidden =
+            passwordInput.type === "password";
+
+        passwordInput.type = isPasswordHidden
+            ? "text"
+            : "password";
+
+        eyeIcon.classList.toggle("bi-eye", !isPasswordHidden);
+        eyeIcon.classList.toggle("bi-eye-slash", isPasswordHidden);
+
+        button.setAttribute(
+            "aria-label",
+            isPasswordHidden ? "Hide password" : "Show password"
+        );
+
+        button.setAttribute(
+            "aria-pressed",
+            String(isPasswordHidden)
+        );
+
+    });
+
+});

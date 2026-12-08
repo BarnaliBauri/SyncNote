@@ -14,7 +14,11 @@ const {
     shareDocument,
     getCollaborators,
     updateCollaboratorRole,
-    removeCollaborator
+    removeCollaborator,
+    togglePinDocument,
+    toggleArchiveDocument,
+    updateDocumentCategory,
+    getRecentDocuments
 } = require("../controllers/documentController");
 
 const {
@@ -31,6 +35,18 @@ router.post("/", createDocument);
 
 // Get all accessible documents
 router.get("/", getDocuments);
+
+// Get recently updated documents
+router.get("/recent", getRecentDocuments);
+
+// Pin or unpin a document
+router.patch("/:id/pin", togglePinDocument);
+
+// Archive or restore a document
+router.patch("/:id/archive", toggleArchiveDocument);
+
+// Change document category
+router.patch("/:id/category", updateDocumentCategory);
 
 // Get a single document
 router.get("/:id", getDocumentById);
@@ -55,7 +71,6 @@ router.patch("/:id/collaborators/:userId", updateCollaboratorRole);
 
 // Remove collaborator access
 router.delete("/:id/collaborators/:userId", removeCollaborator);
-
 
 // ================= VERSION HISTORY =================
 

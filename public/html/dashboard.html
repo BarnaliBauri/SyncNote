@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -18,7 +17,9 @@
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="../css/dashboard.css">
 </head>
@@ -30,6 +31,7 @@
         <!-- SIDEBAR -->
         <aside class="sidebar">
 
+            <!-- BRAND -->
             <a class="brand" href="dashboard.html">
                 <span class="brand-icon">
                     <i class="bi bi-journal-richtext"></i>
@@ -40,16 +42,75 @@
 
             <div class="sidebar-divider"></div>
 
+
+            <!-- WORKSPACE NAVIGATION -->
             <p class="sidebar-label">WORKSPACE</p>
 
-            <div class="sidebar-nav-item active">
+            <div class="sidebar-nav-item active" id="nav-workspace" data-view="all">
                 <i class="bi bi-grid-1x2-fill"></i>
                 <span>My Workspace</span>
             </div>
 
+            <div class="sidebar-nav-item" id="nav-shared" data-view="shared">
+                <i class="bi bi-people"></i>
+                <span>Shared with me</span>
+            </div>
+
+            <div class="sidebar-nav-item" id="nav-pinned" data-view="pinned">
+                <i class="bi bi-pin-angle"></i>
+                <span>Pinned</span>
+            </div>
+
             <div class="sidebar-divider"></div>
 
+            <!-- COLLECTIONS -->
+            <p class="sidebar-label">COLLECTIONS</p>
+
+            <div class="sidebar-nav-item" id="nav-recent" data-view="recent">
+                <i class="bi bi-clock-history"></i>
+                <span>Recent Documents</span>
+            </div>
+
+            <div class="sidebar-nav-item" id="nav-ideas" data-view="ideas">
+                <i class="bi bi-lightbulb"></i>
+                <span>Ideas</span>
+            </div>
+
+            <div class="sidebar-nav-item" id="nav-backlogs" data-view="backlogs">
+                <i class="bi bi-kanban"></i>
+                <span>Backlogs</span>
+            </div>
+
+            <div class="sidebar-nav-item" id="nav-projects" data-view="projects">
+                <i class="bi bi-folder2"></i>
+                <span>Projects</span>
+            </div>
+
+            <div class="sidebar-nav-item" id="nav-archived" data-view="archived">
+                <i class="bi bi-archive"></i>
+                <span>Archived</span>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <!-- PREFERENCES -->
+            <p class="sidebar-label">PREFERENCES</p>
+
+            <div class="sidebar-nav-item" id="nav-settings" data-view="settings">
+                <i class="bi bi-gear"></i>
+                <span>Settings</span>
+            </div>
+
+            <div class="sidebar-nav-item" id="nav-help" data-view="help">
+                <i class="bi bi-question-circle"></i>
+                <span>Help &amp; Support</span>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <!-- SIDEBAR BOTTOM -->
             <div class="sidebar-bottom">
+
                 <div class="sidebar-help">
                     <div class="help-icon">
                         <i class="bi bi-lightbulb"></i>
@@ -65,6 +126,7 @@
                     <span class="status-dot"></span>
                     Your workspace is ready
                 </div>
+
             </div>
 
         </aside>
@@ -79,7 +141,7 @@
                 <div class="breadcrumb-area">
                     <span>Workspace</span>
                     <i class="bi bi-chevron-right"></i>
-                    <strong>My Documents</strong>
+                    <strong id="breadcrumb-title">My Workspace</strong>
                 </div>
 
                 <div class="topbar-right">
@@ -138,6 +200,7 @@
                     <div class="banner-decoration decoration-two"></div>
 
                     <div class="banner-content">
+
                         <div class="banner-icon">
                             <i class="bi bi-stars"></i>
                         </div>
@@ -145,8 +208,11 @@
                         <div>
                             <span class="banner-label">YOUR IDEAS MATTER</span>
                             <h3>Make space for great thinking.</h3>
-                            <p>Create documents, organize your thoughts and work together in real time.</p>
+                            <p>
+                                Create documents, organize your thoughts and work together in real time.
+                            </p>
                         </div>
+
                     </div>
 
                     <div class="banner-art" aria-hidden="true">
@@ -165,8 +231,10 @@
 
                         <div>
                             <span class="section-eyebrow">YOUR COLLECTION</span>
-                            <h2>Your Documents</h2>
-                            <p>Everything you've created and everything shared with you.</p>
+                            <h2 id="section-title">Your Documents</h2>
+                            <p id="section-description">
+                                Everything you've created and everything shared with you.
+                            </p>
                         </div>
 
                         <div class="document-count-pill">
@@ -183,13 +251,8 @@
                         <div class="search-wrapper">
                             <i class="bi bi-search"></i>
 
-                            <input
-                                type="search"
-                                id="search-documents"
-                                class="form-control"
-                                placeholder="Search your documents..."
-                                aria-label="Search documents"
-                            >
+                            <input type="search" id="search-documents" class="form-control"
+                                placeholder="Search your documents..." aria-label="Search documents">
 
                             <span class="search-shortcut">SEARCH</span>
                         </div>
@@ -249,6 +312,7 @@
                 <div class="modal-header custom-modal-header">
 
                     <div class="modal-heading">
+
                         <div class="modal-icon">
                             <i class="bi bi-file-earmark-plus"></i>
                         </div>
@@ -257,6 +321,7 @@
                             <h5 class="modal-title" id="createModalLabel">Create a document</h5>
                             <p>Give your next idea a place to grow.</p>
                         </div>
+
                     </div>
 
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -267,13 +332,8 @@
 
                     <label for="document-title" class="form-label">DOCUMENT NAME</label>
 
-                    <input
-                        type="text"
-                        id="document-title"
-                        class="form-control custom-input"
-                        placeholder="e.g. Project Planning"
-                        maxlength="150"
-                    >
+                    <input type="text" id="document-title" class="form-control custom-input"
+                        placeholder="e.g. Project Planning" maxlength="150">
 
                     <div class="input-hint">
                         <i class="bi bi-info-circle"></i>
@@ -312,6 +372,7 @@
                 <div class="modal-header custom-modal-header">
 
                     <div class="modal-heading">
+
                         <div class="modal-icon rename-icon">
                             <i class="bi bi-pencil-square"></i>
                         </div>
@@ -320,6 +381,7 @@
                             <h5 class="modal-title" id="renameModalLabel">Rename document</h5>
                             <p>Give your document a new name.</p>
                         </div>
+
                     </div>
 
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -330,13 +392,8 @@
 
                     <label for="rename-title" class="form-label">DOCUMENT NAME</label>
 
-                    <input
-                        type="text"
-                        id="rename-title"
-                        class="form-control custom-input"
-                        placeholder="Enter a new title"
-                        maxlength="150"
-                    >
+                    <input type="text" id="rename-title" class="form-control custom-input"
+                        placeholder="Enter a new title" maxlength="150">
 
                 </div>
 
@@ -365,4 +422,5 @@
     <script src="../js/dashboard.js"></script>
 
 </body>
+
 </html>

@@ -24,35 +24,54 @@ const documentSchema = new mongoose.Schema(
         },
 
         collaborators: {
-    type: [
-        {
-            user: {
-                type: mongoose.Schema.Types.ObjectId,
-                ref: "User",
-                required: true
-            },
+            type: [
+                {
+                    user: {
+                        type: mongoose.Schema.Types.ObjectId,
+                        ref: "User",
+                        required: true
+                    },
 
-            role: {
-                type: String,
-                enum: ["viewer", "editor"],
-                default: "viewer"
+                    role: {
+                        type: String,
+                        enum: ["viewer", "editor"],
+                        default: "viewer"
+                    }
+                }
+            ],
+
+            default: [],
+
+            validate: {
+                validator: function (collaborators) {
+                    const userIds = collaborators.map(
+                        collaborator => collaborator.user.toString()
+                    );
+
+                    return userIds.length === new Set(userIds).size;
+                },
+
+                message: "A user cannot be added as a collaborator more than once."
             }
-        }
-    ],
-
-    default: [],
-
-    validate: {
-        validator: function (collaborators) {
-            const userIds = collaborators.map(
-                collaborator => collaborator.user.toString()
-            );
-
-            return userIds.length === new Set(userIds).size;
         },
 
-        message: "A user cannot be added as a collaborator more than once."
-    }
+        // Pin document in workspace
+        isPinned: {
+            type: Boolean,
+            default: false
+        },
+
+        // Archive document
+        isArchived: {
+            type: Boolean,
+            default: false
+        },
+
+        // Workspace category
+        category: {
+    type: String,
+    enum: ["General", "Ideas", "Backlogs", "Projects"],
+    default: "General"
 },
 
         lastEditedBy: {

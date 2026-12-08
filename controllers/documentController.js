@@ -54,21 +54,91 @@ const createDocument = async (req, res) => {
 
 
 
+
 // ================= GET ALL DOCUMENTS =================
 
 const getDocuments = async (req, res) => {
     try {
         const userId = req.user.id;
+        const { view = "all" } = req.query;
 
-        const documents = await Document.find({
+        const baseQuery = {
             $or: [
                 { owner: userId },
                 { "collaborators.user": userId }
             ]
-        })
-        .populate("owner", "name email")
-        .populate("lastEditedBy", "name")
-        .sort({ updatedAt: -1 });
+        };
+
+        let query = { ...baseQuery };
+
+        switch (view) {
+            case "all":
+                query.isArchived = false;
+                break;
+
+            case "shared":
+                query = {
+                    ...baseQuery,
+                    owner: { $ne: userId },
+                    isArchived: false
+                };
+                break;
+
+            case "pinned":
+                query = {
+                    ...baseQuery,
+                    owner: userId,
+                    isPinned: true,
+                    isArchived: false
+                };
+                break;
+
+            case "archived":
+                query = {
+                    ...baseQuery,
+                    owner: userId,
+                    isArchived: true
+                };
+                break;
+
+            case "ideas":
+                query = {
+                    ...baseQuery,
+                    owner: userId,
+                    category: "Ideas",
+                    isArchived: false
+                };
+                break;
+
+            case "backlogs":
+                query = {
+                    ...baseQuery,
+                    owner: userId,
+                    category: "Backlogs",
+                    isArchived: false
+                };
+                break;
+
+            case "projects":
+                query = {
+                    ...baseQuery,
+                    owner: userId,
+                    category: "Projects",
+                    isArchived: false
+                };
+                break;
+
+            default:
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid document view"
+                });
+        }
+
+        const documents = await Document.find(query)
+            .populate("owner", "name email")
+            .populate("lastEditedBy", "name")
+            .sort({ updatedAt: -1 });
 
         return res.status(200).json({
             success: true,
@@ -85,6 +155,7 @@ const getDocuments = async (req, res) => {
         });
     }
 };
+
 
 
 // ================= GET SINGLE DOCUMENT =================
@@ -108,8 +179,8 @@ const getDocumentById = async (req, res) => {
                 { "collaborators.user": req.user.id }
             ]
         })
-        .populate("owner", "name email")
-        .populate("lastEditedBy", "name");
+            .populate("owner", "name email")
+            .populate("lastEditedBy", "name");
 
         if (!document) {
             return res.status(404).json({
@@ -451,7 +522,7 @@ const getCollaborators = async (req, res) => {
             _id: id,
             owner: req.user.id
         })
-        .populate("collaborators.user", "name email");
+            .populate("collaborators.user", "name email");
 
         if (!document) {
             return res.status(404).json({
@@ -617,7 +688,227 @@ const removeCollaborator = async (req, res) => {
 };
 
 
+
+// ================= PIN / UNPIN DOCUMENT =================
+
+const togglePinDocument = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { isPinned } = req.body || {};
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid document ID"
+            });
+        }
+
+        if (typeof isPinned !== "boolean") {
+            return res.status(400).json({
+                success: false,
+                message: "isPinned must be true or false"
+            });
+        }
+
+        const document = await Document.findOneAndUpdate(
+            {
+                _id: id,
+                owner: req.user.id
+            },
+            {
+                isPinned
+            },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!document) {
+            return res.status(404).json({
+                success: false,
+                message: "Document not found or you are not the owner"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: isPinned
+                ? "Document pinned successfully"
+                : "Document unpinned successfully",
+            document
+        });
+
+    } catch (error) {
+        console.error("Pin Document Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to update pin status"
+        });
+    }
+};
+
+
+// ================= ARCHIVE / RESTORE DOCUMENT =================
+
+const toggleArchiveDocument = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { isArchived } = req.body || {};
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid document ID"
+            });
+        }
+
+        if (typeof isArchived !== "boolean") {
+            return res.status(400).json({
+                success: false,
+                message: "isArchived must be true or false"
+            });
+        }
+
+        const document = await Document.findOneAndUpdate(
+            {
+                _id: id,
+                owner: req.user.id
+            },
+            {
+                isArchived
+            },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!document) {
+            return res.status(404).json({
+                success: false,
+                message: "Document not found or you are not the owner"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: isArchived
+                ? "Document archived successfully"
+                : "Document restored successfully",
+            document
+        });
+
+    } catch (error) {
+        console.error("Archive Document Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to update archive status"
+        });
+    }
+};
+
+
+// ================= UPDATE DOCUMENT CATEGORY =================
+
+const updateDocumentCategory = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { category } = req.body || {};
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid document ID"
+            });
+        }
+
+        const allowedCategories = ["General", "Ideas", "Backlogs", "Projects"];
+
+        if (!allowedCategories.includes(category)) {
+            return res.status(400).json({
+                success: false,
+                message: "Category must be General, Ideas, Backlogs, or Projects"
+            });
+        }
+
+        const document = await Document.findOneAndUpdate(
+            {
+                _id: id,
+                owner: req.user.id
+            },
+            {
+                category
+            },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!document) {
+            return res.status(404).json({
+                success: false,
+                message: "Document not found or you are not the owner"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Document category updated successfully",
+            document
+        });
+
+    } catch (error) {
+        console.error("Update Document Category Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to update document category"
+        });
+    }
+};
+
+
+// ================= RECENT DOCUMENTS =================
+
+const getRecentDocuments = async (req, res) => {
+    try {
+        const userId = req.user.id;
+
+        const documents = await Document.find({
+            isArchived: false,
+            $or: [
+                { owner: userId },
+                { "collaborators.user": userId }
+            ]
+        })
+            .populate("owner", "name email")
+            .populate("lastEditedBy", "name")
+            .sort({ updatedAt: -1 })
+            .limit(10);
+
+        return res.status(200).json({
+            success: true,
+            count: documents.length,
+            documents
+        });
+
+    } catch (error) {
+        console.error("Recent Documents Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch recent documents"
+        });
+    }
+};
+
+
 // ================= EXPORT CONTROLLERS =================
+
 
 module.exports = {
     createDocument,
@@ -629,5 +920,11 @@ module.exports = {
     shareDocument,
     getCollaborators,
     updateCollaboratorRole,
-    removeCollaborator
+    removeCollaborator,
+
+    // Workspace features
+    togglePinDocument,
+    toggleArchiveDocument,
+    updateDocumentCategory,
+    getRecentDocuments
 };
