@@ -12,17 +12,19 @@ SyncNote is a full-stack, real-time collaborative Markdown editor that allows us
 
 Screenshots of the application:
 
+### Application Screenshots
+
 | Login Page | Signup Page |
 |---|---|
-| ![Login](screenshots/login.png) | ![Signup](screenshots/signup.png) |
+| ![Login](screenshots/Login.png) | ![Signup](screenshots/Sign%20up.png) |
 
 | Dashboard | Markdown Editor |
 |---|---|
-| ![Dashboard](screenshots/dashboard.png) | ![Editor](screenshots/editor.png) |
+| ![Dashboard](screenshots/Dashboard.png) | ![Markdown Editor](<screenshots/Markdown Editor.png>) |
 
 | Document Sharing | Version History |
 |---|---|
-| ![Sharing](screenshots/sharing.png) | ![Version History](screenshots/version-history.png) |
+| ![Document Sharing](<screenshots/Share Document.png>) | ![Version History](screenshots/Version%20History.png) |
 
 
 ## ✨ Key Features
