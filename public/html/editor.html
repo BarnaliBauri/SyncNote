@@ -1,55 +1,66 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SyncNote - Editor</title>
+    <meta name="theme-color" content="#17243a">
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <title>SyncNote | Editor</title>
 
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    >
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Editor Styles -->
     <link rel="stylesheet" href="../css/editor.css">
 </head>
 
 <body>
 
-    <!-- Navbar -->
+    <!-- =====================================
+         TOP NAVIGATION
+    ====================================== -->
+
     <nav class="navbar editor-navbar">
         <div class="container-fluid">
 
             <a href="/html/dashboard.html" class="navbar-brand">
-                <i class="bi bi-journal-text"></i>
-                SyncNote
+                <span class="brand-mark">S</span>
+                <span>SyncNote</span>
             </a>
 
-            <div class="d-flex align-items-center gap-3 flex-wrap">
+            <div class="editor-nav-actions">
 
-                <span id="save-status">Loading document...</span>
+                <span id="save-status" class="save-status">
+                    Loading document...
+                </span>
 
-                <!-- Share Button -->
+                <div class="nav-divider"></div>
+
                 <button
                     id="share-document-btn"
-                    class="btn btn-outline-primary btn-sm d-none"
+                    class="btn btn-share btn-sm d-none"
                     type="button"
                     data-bs-toggle="modal"
                     data-bs-target="#shareDocumentModal"
+                    aria-label="Share document"
                 >
-                    <i class="bi bi-share"></i>
+                    <i class="bi bi-people"></i>
                     Share
                 </button>
 
-                <!-- Save Version Button -->
                 <button
                     id="save-version-btn"
-                    class="btn btn-outline-success btn-sm"
+                    class="btn btn-save-version btn-sm"
                     type="button"
                     disabled
                 >
@@ -57,10 +68,9 @@
                     Save Version
                 </button>
 
-                <!-- Version History Button -->
                 <button
                     id="version-history-btn"
-                    class="btn btn-outline-secondary btn-sm"
+                    class="btn btn-history btn-sm"
                     type="button"
                     data-bs-toggle="modal"
                     data-bs-target="#versionHistoryModal"
@@ -69,96 +79,226 @@
                     History
                 </button>
 
-                <!-- Dashboard Button -->
-                <a href="/html/dashboard.html" class="btn btn-outline-secondary btn-sm">
+                <a href="/html/dashboard.html" class="btn btn-dashboard btn-sm">
                     <i class="bi bi-arrow-left"></i>
                     Dashboard
                 </a>
 
             </div>
+
         </div>
     </nav>
 
 
-    <!-- Main Editor -->
-    <main class="container-fluid editor-container">
+    <!-- =====================================
+         MAIN WORKSPACE
+    ====================================== -->
 
-        <!-- Document Heading -->
-        <div class="document-heading">
+    <main class="editor-container">
 
-            <input
-                type="text"
-                id="document-title"
-                placeholder="Untitled Document"
-                maxlength="150"
-            >
+        <!-- DOCUMENT HEADER -->
 
-            <p>Write in Markdown and see your changes instantly.</p>
+        <section class="document-heading">
 
-        </div>
+            <div class="document-heading-top">
 
+                <div class="document-heading-content">
 
-        <!-- Editor Toolbar -->
-        <div class="editor-toolbar">
+                    <div class="breadcrumb-label">
+                        <i class="bi bi-folder2-open"></i>
+                        <span>My Workspace</span>
+                        <span class="breadcrumb-divider">/</span>
+                        <span>Document Editor</span>
+                    </div>
 
-            <span>
-                <i class="bi bi-markdown"></i>
-                Markdown Editor
-            </span>
+                    <input
+                        type="text"
+                        id="document-title"
+                        placeholder="Untitled Document"
+                        maxlength="150"
+                        aria-label="Document title"
+                    >
 
-            <span id="collaboration-status">
-                Connecting...
-            </span>
+                    <p class="document-description">
+                        Create something meaningful. Your changes are synchronized automatically.
+                    </p>
 
-            <span id="collaborators">
-                <i class="bi bi-people"></i>
-                1 active user
-            </span>
-
-            <span>
-                <i class="bi bi-eye"></i>
-                Live Preview
-            </span>
-
-        </div>
-
-
-        <!-- Editor and Preview Layout -->
-        <div class="editor-layout">
-
-            <section class="editor-panel">
-
-                <div class="panel-heading">
-                    <i class="bi bi-pencil-square"></i>
-                    Editor
                 </div>
 
+                <div class="document-type">
+
+                    <span class="document-type-icon">
+                        <i class="bi bi-markdown"></i>
+                    </span>
+
+                    <span>
+                        <strong>Markdown</strong>
+                        <small>Document</small>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             EDITOR TOOLBAR
+        ====================================== -->
+
+        <section class="editor-toolbar">
+
+            <div class="toolbar-left">
+
+                <span class="toolbar-label">
+                    <i class="bi bi-pencil-square"></i>
+                    Editing workspace
+                </span>
+
+                <span class="toolbar-separator"></span>
+
+                <span id="collaboration-status" class="collaboration-status">
+                    Connecting...
+                </span>
+
+            </div>
+
+            <div class="toolbar-right">
+
+                <span id="collaborators" class="collaborators">
+                    <i class="bi bi-people"></i>
+                    1 active user
+                </span>
+
+                <span class="preview-indicator">
+                    <i class="bi bi-eye"></i>
+                    Live Preview
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             EDITOR AND PREVIEW PANELS
+        ====================================== -->
+
+        <section class="editor-layout">
+
+            <!-- MARKDOWN EDITOR -->
+
+            <div class="editor-panel">
+
+                <div class="panel-heading">
+
+                    <div class="panel-title">
+
+                        <span class="panel-icon editor-icon">
+                            <i class="bi bi-code-slash"></i>
+                        </span>
+
+                        <span>
+                            <strong>Markdown Editor</strong>
+                            <small>Write your content</small>
+                        </span>
+
+                    </div>
+
+                    <span class="panel-tag">SOURCE</span>
+
+                </div>
+
+                <!-- CodeMirror mounts here -->
                 <div id="markdown-editor"></div>
 
-            </section>
+                <div class="panel-footer">
+
+                    <span>
+                        <i class="bi bi-markdown"></i>
+                        Markdown supported
+                    </span>
+
+                    <span>
+                        <i class="bi bi-lightning-charge"></i>
+                        Real-time sync
+                    </span>
+
+                </div>
+
+            </div>
 
 
-            <section class="preview-panel">
+            <!-- MARKDOWN PREVIEW -->
+
+            <div class="preview-panel">
 
                 <div class="panel-heading">
-                    <i class="bi bi-eye"></i>
-                    Preview
+
+                    <div class="panel-title">
+
+                        <span class="panel-icon preview-icon">
+                            <i class="bi bi-eye"></i>
+                        </span>
+
+                        <span>
+                            <strong>Live Preview</strong>
+                            <small>See how it looks</small>
+                        </span>
+
+                    </div>
+
+                    <span class="panel-tag preview-tag">PREVIEW</span>
+
                 </div>
 
+                <!-- Rendered Markdown appears here -->
                 <div id="markdown-preview" class="markdown-body">
+
                     <p class="preview-placeholder">
+                        <i class="bi bi-file-earmark-text"></i>
                         Your Markdown preview will appear here.
                     </p>
+
                 </div>
 
-            </section>
+                <div class="panel-footer">
 
-        </div>
+                    <span>
+                        <i class="bi bi-eye"></i>
+                        Rendered output
+                    </span>
+
+                    <span>
+                        <i class="bi bi-shield-check"></i>
+                        Sanitized preview
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WORKSPACE FOOTER -->
+
+        <footer class="workspace-footer">
+
+            <span>SyncNote Workspace</span>
+
+            <span>Think. Write. Collaborate.</span>
+
+        </footer>
 
     </main>
 
 
-    <!-- Share Document Modal -->
+    <!-- =====================================
+         SHARE DOCUMENT MODAL
+    ====================================== -->
+
     <div
         class="modal fade"
         id="shareDocumentModal"
@@ -171,13 +311,25 @@
 
             <div class="modal-content">
 
-                <!-- Modal Header -->
                 <div class="modal-header">
 
-                    <h5 class="modal-title" id="shareDocumentModalLabel">
-                        <i class="bi bi-people"></i>
-                        Share Document
-                    </h5>
+                    <div class="modal-heading-content">
+
+                        <span class="modal-icon share-modal-icon">
+                            <i class="bi bi-people"></i>
+                        </span>
+
+                        <div>
+
+                            <h5 class="modal-title" id="shareDocumentModalLabel">
+                                Share Document
+                            </h5>
+
+                            <p>Invite people to work with you.</p>
+
+                        </div>
+
+                    </div>
 
                     <button
                         type="button"
@@ -189,15 +341,13 @@
                 </div>
 
 
-                <!-- Modal Body -->
                 <div class="modal-body">
 
-                    <p class="text-muted small">
-                        Invite someone with a SyncNote account to collaborate.
-                    </p>
+                    <div class="modal-intro">
+                        Invite someone with a SyncNote account to collaborate on this document.
+                    </div>
 
 
-                    <!-- Invite Form -->
                     <form id="share-document-form">
 
                         <div class="mb-3">
@@ -220,7 +370,7 @@
                         <div class="mb-3">
 
                             <label for="share-role" class="form-label">
-                                Permission
+                                Permission level
                             </label>
 
                             <select id="share-role" class="form-select">
@@ -241,7 +391,7 @@
                         <button
                             type="submit"
                             id="invite-collaborator-btn"
-                            class="btn btn-primary w-100"
+                            class="btn btn-primary w-100 modal-primary-btn"
                         >
                             <i class="bi bi-person-plus"></i>
                             Invite Collaborator
@@ -250,7 +400,6 @@
                     </form>
 
 
-                    <!-- Success/Error Message -->
                     <div
                         id="share-message"
                         class="mt-3 small"
@@ -259,11 +408,23 @@
                     ></div>
 
 
-                    <hr>
+                    <div class="modal-section-divider"></div>
 
 
-                    <!-- Collaborator List -->
-                    <h6 class="mb-3">People with access</h6>
+                    <div class="collaborator-section-heading">
+
+                        <div>
+
+                            <h6>People with access</h6>
+
+                            <p>Manage document permissions and access.</p>
+
+                        </div>
+
+                        <i class="bi bi-shield-lock"></i>
+
+                    </div>
+
 
                     <div id="collaborator-list">
 
@@ -282,7 +443,10 @@
     </div>
 
 
-    <!-- Version History Modal -->
+    <!-- =====================================
+         VERSION HISTORY MODAL
+    ====================================== -->
+
     <div
         class="modal fade"
         id="versionHistoryModal"
@@ -295,13 +459,25 @@
 
             <div class="modal-content">
 
-                <!-- Modal Header -->
                 <div class="modal-header">
 
-                    <h5 class="modal-title" id="versionHistoryModalLabel">
-                        <i class="bi bi-clock-history"></i>
-                        Version History
-                    </h5>
+                    <div class="modal-heading-content">
+
+                        <span class="modal-icon history-modal-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </span>
+
+                        <div>
+
+                            <h5 class="modal-title" id="versionHistoryModalLabel">
+                                Version History
+                            </h5>
+
+                            <p>Review and restore previous versions.</p>
+
+                        </div>
+
+                    </div>
 
                     <button
                         type="button"
@@ -313,14 +489,13 @@
                 </div>
 
 
-                <!-- Modal Body -->
                 <div class="modal-body">
 
-                    <p class="text-muted small">
-                        View previous saved versions of this document.
-                    </p>
+                    <div class="modal-intro">
+                        Your saved document versions are listed below.
+                    </div>
 
-                    <!-- History Message -->
+
                     <div
                         id="version-history-message"
                         class="small mb-3"
@@ -328,7 +503,7 @@
                         aria-live="polite"
                     ></div>
 
-                    <!-- Version List -->
+
                     <div id="version-history-list">
 
                         <p class="text-muted small">
@@ -346,11 +521,14 @@
     </div>
 
 
-    <!-- Bootstrap JavaScript -->
+    <!-- =====================================
+         SCRIPTS
+    ====================================== -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Editor JavaScript -->
     <script type="module" src="../js/editor.js"></script>
 
 </body>
+
 </html>
