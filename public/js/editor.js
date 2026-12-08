@@ -301,6 +301,7 @@ function initializeShareUI() {
 }
 
 
+
 // ==========================================
 // 7. LOAD AND DISPLAY COLLABORATORS
 // ==========================================
@@ -410,7 +411,9 @@ async function loadCollaborators() {
         `).join("");
 
 
+        // ==========================================
         // UPDATE COLLABORATOR ROLE
+        // ==========================================
 
         collaboratorList.querySelectorAll(".collaborator-role")
             .forEach(select => {
@@ -442,6 +445,7 @@ async function loadCollaborators() {
                         if (handleUnauthorized(response)) {
                             return;
                         }
+
                         const result = await response.json();
 
                         if (!response.ok || !result.success) {
@@ -480,6 +484,76 @@ async function loadCollaborators() {
             });
 
 
+        // ==========================================
+        // REMOVE COLLABORATOR
+        // ==========================================
+
+        collaboratorList.querySelectorAll(".remove-collaborator-btn")
+            .forEach(button => {
+
+                button.addEventListener("click", async () => {
+
+                    const userId = button.dataset.userId;
+
+                    const confirmed = confirm(
+                        "Are you sure you want to remove this collaborator?"
+                    );
+
+                    if (!confirmed) return;
+
+                    button.disabled = true;
+                    button.textContent = "Removing...";
+
+                    try {
+
+                        const response = await fetch(
+                            `${API_URL}/${encodeURIComponent(documentId)}/collaborators/${encodeURIComponent(userId)}`,
+                            {
+                                method: "DELETE",
+                                credentials: "same-origin"
+                            }
+                        );
+
+                        if (handleUnauthorized(response)) {
+                            return;
+                        }
+
+                        const result = await response.json();
+
+                        if (!response.ok || !result.success) {
+
+                            throw new Error(
+                                result.message || "Unable to remove collaborator."
+                            );
+
+                        }
+
+                        shareMessage.textContent =
+                            "Collaborator removed successfully.";
+
+                        shareMessage.className =
+                            "mt-3 small text-success";
+
+                        await loadCollaborators();
+
+                    } catch (error) {
+
+                        console.error("Remove collaborator error:", error);
+
+                        shareMessage.textContent = error.message;
+
+                        shareMessage.className =
+                            "mt-3 small text-danger";
+
+                        button.disabled = false;
+                        button.textContent = "Remove";
+
+                    }
+
+                });
+
+            });
+
 
     } catch (error) {
 
@@ -494,6 +568,7 @@ async function loadCollaborators() {
     }
 
 }
+
 
 
 // ==========================================
